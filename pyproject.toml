@@ -1,0 +1,39 @@
+[project]
+name = "pamfilico-python-magic-link"
+version = "0.1.0"
+description = "Magic-link sign-in from the backend (Flask + FastAPI), redeemed by NextAuth: gate, queue, NextAuth-format tokens, frontend React Email template with a built-in fallback."
+authors = [{ name = "Pamfilico" }]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["python", "magic-link", "nextauth", "flask", "fastapi", "passwordless", "email"]
+classifiers = [
+    "Framework :: Flask",
+    "Framework :: FastAPI",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+flask = ["flask>=2.2"]
+fastapi = ["fastapi>=0.100", "pydantic>=2"]
+sqlalchemy = ["sqlalchemy>=1.4"]
+redis = ["redis>=4.2"]
+pubsub = ["pamfilico-python-pubsub"]
+test = ["pytest>=7", "flask>=2.2", "fastapi>=0.100", "httpx>=0.24", "sqlalchemy>=1.4", "fakeredis>=2.20", "redis>=4.2"]
+
+[project.urls]
+Homepage = "https://github.com/pamfilico/pamfilico-python-magic-link"
+
+[tool.poetry]
+packages = [{ include = "pamfilico_python_magic_link", from = "src" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
