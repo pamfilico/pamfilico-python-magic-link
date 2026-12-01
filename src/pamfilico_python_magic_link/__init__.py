@@ -17,7 +17,7 @@ from .stores import MemoryDirectory, MemoryTokenStore, SqlAlchemyDirectory, SqlA
 from .templates import DefaultTemplate, FrontendTemplate, Template
 from .tokens import new_token, nextauth_hash
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "MagicLink", "TASK_NAME", "normalize_email", "safe_callback_path",

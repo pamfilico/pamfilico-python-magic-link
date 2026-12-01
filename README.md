@@ -111,7 +111,7 @@ def send_magic_link(**payload):
 ```
 
 Dispatchers:
-- `RedisListDispatcher(redis, queue)`: RPUSHes `{task_name, kwargs, retry, status}`. Pass
+- `RedisListDispatcher(redis, queue)`: RPUSHes `{task_name, kwargs, retry: [], status}`. Pass
   `envelope=typed_envelope` if your worker expects `{type, ...}` instead.
 - `PubsubDispatcher()`: uses `pamfilico_python_pubsub.publish_event`.
 - `CallableDispatcher(fn)`: Celery, RQ, or anything else.

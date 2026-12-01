@@ -57,7 +57,7 @@ def test_redis_list_dispatcher_envelopes():
     RedisListDispatcher(r, "q").dispatch("auth.magic_link.send", {"email": "a@x.test"})
     RedisListDispatcher(r, "q", envelope=typed_envelope).dispatch("auth.magic_link.send", {"email": "b@x.test"})
     first, second = (json.loads(x) for x in r.lrange("q", 0, -1))
-    assert first == {"task_name": "auth.magic_link.send", "kwargs": {"email": "a@x.test"}, "retry": 0,
+    assert first == {"task_name": "auth.magic_link.send", "kwargs": {"email": "a@x.test"}, "retry": [],
                      "status": "pending"}
     assert second == {"type": "auth.magic_link.send", "email": "b@x.test"}
 

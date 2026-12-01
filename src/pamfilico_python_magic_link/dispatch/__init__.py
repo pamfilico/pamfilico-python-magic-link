@@ -14,8 +14,8 @@ class Dispatcher(Protocol):
 
 
 def registry_envelope(task_name: str, payload: dict) -> dict:
-    """The in-repo ``app/events`` registry shape (``publish_event``: RPUSH ``{task_name, kwargs, …}``)."""
-    return {"task_name": task_name, "kwargs": payload, "retry": 0, "status": "pending"}
+    """The in-repo ``app/events`` registry shape (``publish_event``: RPUSH ``{task_name, kwargs, retry: [], status}``; the worker appends each failure to ``retry``)."""
+    return {"task_name": task_name, "kwargs": payload, "retry": [], "status": "pending"}
 
 
 def typed_envelope(task_name: str, payload: dict) -> dict:

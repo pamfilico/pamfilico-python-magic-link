@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-01
+
+### Fixed
+- `registry_envelope` writes `retry: []` (a list), the shape in-repo registries use: their worker appends
+  each failure and counts them with `len()`. `retry: 0` crashed such a worker on the first send.
+
 ## 0.1.1 — 2026-12-01
 
 - Package renamed to `pamfilico-python-magic-link` (import `pamfilico_python_magic_link`).
