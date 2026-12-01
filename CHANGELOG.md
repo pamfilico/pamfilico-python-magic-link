@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-01
+
+- Package renamed to `pamfilico-python-magic-link` (import `pamfilico_python_magic_link`).
+- Released from its source repository by CI as a clean snapshot per version.
+
 ## 0.1.0 — 2026-12-01
 
 First release.

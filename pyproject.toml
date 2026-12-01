@@ -1,6 +1,6 @@
 [project]
 name = "pamfilico-python-magic-link"
-version = "0.1.0"
+version = "0.1.1"
 description = "Magic-link sign-in from the backend (Flask + FastAPI), redeemed by NextAuth: gate, queue, NextAuth-format tokens, frontend React Email template with a built-in fallback."
 authors = [{ name = "Pamfilico" }]
 license = "MIT"
